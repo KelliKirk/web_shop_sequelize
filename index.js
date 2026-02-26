@@ -6,6 +6,7 @@ const app = express()
 app.use(bodyParser.urlencoded ({extended: true}))
 
 const sequelize = require('./utils/db')
+const models = require('./models/index')
 
 sequelize.authenticate()
 .then(() => {
@@ -15,8 +16,19 @@ sequelize.authenticate()
     console.error('Unable to connect to database', error)
 } ) 
 
+sequelize.models = models
+
+sequelize
+.sync()
+.then(  () => {
+    console.log('Tabelid on loodud')
+    app.listen(3002)
+} )
+.catch( (error => {
+    console.log(error)
+} ))
+
 app.get('/', (req, res) => {
     res.json({message: 'web shop app'} )
 } )
 
-app.listen(3002)
