@@ -1,4 +1,4 @@
-const Product = require('../models/product')
+const { Product } = require('../models')
 
 class productController {
     async getAllProducts(req, res) {

@@ -1,12 +1,11 @@
-const express = require('express')
-const router = express.Router()
-const productController = require('../../controllers/admin/products')
+const express = require('express');
+const router = express.Router();
+const AdminProductController = require('../../controllers/admin/products');
 
-router.post('/product/add', (req, res) => productController.addProduct(req, res))
-router.get('/products', (req, res) => productController.getAllProducts(req, res))
-router.get('/product/:id', (req, res) => productController.getProductById(req, res))
-router.get('/product/edit/:id', (req, res) => productController.updateProduct(req, res))
-router.post('/product/edit/:id', (req, res) => productController.updateProduct(req, res))
-router.post('/product/delete/:id', (req, res) => productController.deleteProduct(req, res))
+router.post('/product/add', AdminProductController.addProduct);
+router.get('/products', AdminProductController.getAllProducts);
+router.get('/products/:id', AdminProductController.getProductById);
+router.put('/product/edit/:id', AdminProductController.updateProduct);
+router.delete('/product/delete/:id', AdminProductController.deleteProduct);
 
-module.exports = router
+module.exports = router;
