@@ -3,7 +3,14 @@ const bodyParser = require('body-parser')
 
 const app = express()
 
+app.use(bodyParser.json())
 app.use(bodyParser.urlencoded ({extended: true}))
+
+const productAdminRoutes = require('./routes/admin/products')
+app.use('/admin', productAdminRoutes)
+
+const productRoutes = require('./routes/products')
+app.use(productRoutes)
 
 const sequelize = require('./utils/db')
 const models = require('./models/index')
