@@ -21,9 +21,11 @@ app.use((req, res, next) => {
 // routes
 const productAdminRoutes = require('./routes/admin/products')
 const productRoutes = require('./routes/products')
+const orderRoutes = require('./routes/order');
 
 app.use('/admin', productAdminRoutes)
 app.use('/', productRoutes)
+app.use('/orders', orderRoutes);
 
 app.get('/', (req, res) => {
     res.json({ message: 'web shop app' })

@@ -1,5 +1,5 @@
-const Sequelize = require('sequelize')
-const sequelize = require('../utils/db')
+const Sequelize = require('sequelize');
+const sequelize = require('../utils/db');
 
 const User = sequelize.define('user', {
     id: {
@@ -15,7 +15,17 @@ const User = sequelize.define('user', {
     email: {
         type: Sequelize.STRING,
         allowNull: false
-    } 
-})
+    }
+}, {
+    tableName: 'user',
+    timestamps: false
+});
 
-module.exports = User
+User.associate = (models) => {
+    User.hasMany(models.Order, {
+        foreignKey: 'user_id',
+        as: 'orders'
+    });
+};
+
+module.exports = User;

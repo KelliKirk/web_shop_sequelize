@@ -1,5 +1,5 @@
-const Sequelize = require('sequelize')
-const sequelize = require('../utils/db')
+const Sequelize = require('sequelize');
+const sequelize = require('../utils/db');
 
 const Product = sequelize.define('product', {
     id: {
@@ -8,19 +8,24 @@ const Product = sequelize.define('product', {
         allowNull: false,
         primaryKey: true
     },
-    title: Sequelize.STRING,
+    name: {
+        type: Sequelize.STRING,
+        allowNull: false
+    },
     price: {
-        type: Sequelize.DOUBLE,
+        type: Sequelize.DECIMAL(10, 2),
         allowNull: false
-    },
-    imageUrl: {
-        type: Sequelize.STRING,
-        allowNull: false
-    },
-    description: {
-        type: Sequelize.STRING,
-        allowNull: false
-    }   
-} )
+    }
+}, {
+    tableName: 'products',
+    timestamps: false
+});
 
-module.exports = Product
+Product.associate = (models) => {
+    Product.hasMany(models.OrderItem, {
+        foreignKey: 'product_id',
+        as: 'orderItems'
+    });
+};
+
+module.exports = Product;

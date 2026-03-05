@@ -3,7 +3,7 @@ const { Product } = require('../../models')
 class adminController {
     async addProduct(req, res) {
         const product = await Product.create({
-            title: req.body.title,
+            name: req.body.name,
             price: req.body.price,
             imageUrl: req.body.imageUrl,
             description: req.body.description,
